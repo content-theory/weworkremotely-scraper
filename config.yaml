@@ -1,0 +1,69 @@
+# ============================================================
+#  We Work Remotely Job Scraper — Configuration
+# ============================================================
+# Scrapes RSS feeds from https://weworkremotely.com
+# No login, no Selenium, no cookies required.
+# ============================================================
+
+search:
+
+  # RSS feed URLs to fetch
+  feeds:
+    - "https://weworkremotely.com/categories/remote-sales-and-marketing-jobs.rss"
+    - "https://weworkremotely.com/remote-jobs.rss"
+
+  # Keywords: job title must contain at least one
+  keywords:
+    - "GTM"
+    - "growth"
+    - "B2B"
+    - "content"
+    - "marketing"
+    - "pipeline"
+    - "SDR"
+    - "ghostwriter"
+    - "lead generation"
+    - "product marketing"
+    - "digital marketing"
+    - "content strategist"
+    - "business development"
+    - "demand generation"
+    - "founding"
+    - "head of"
+
+  # Excluded keywords
+  excluded_keywords:
+    - "web3"
+    - "crypto"
+    - "cryptocurrency"
+    - "blockchain"
+    - "NFT"
+    - "defi"
+    - "senior"
+    - "staff"
+    - "principal"
+
+  # Only return jobs posted within the last N days
+  posted_within_days: 7
+
+  # Delay between feed requests (seconds)
+  request_delay: 2
+
+
+# ============================================================
+#  NOTION PUSH
+# ============================================================
+notion:
+  enabled: true
+  token: ""  # set via NOTION_TOKEN env var or paste here (do not commit)
+  skip_duplicates: true
+
+
+# ============================================================
+#  OUTPUT SETTINGS
+# ============================================================
+output:
+  directory: "output"
+  formats:
+    - "csv"
+    - "json"
